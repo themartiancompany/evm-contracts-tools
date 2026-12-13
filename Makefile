@@ -24,6 +24,7 @@
 #    along with this program.
 #    If not, see <https://www.gnu.org/licenses/>.
 
+SHELL = bash
 _NPM ?= true
 PREFIX ?= /usr/local
 _PROJECT=evm-contracts-tools
@@ -47,7 +48,7 @@ _MAKE_EXE=\
     755
 _MAKE_LINK=\
   ln \
-    -s
+    -sv
 
 DOC_FILES=\
   $(wildcard \
@@ -111,7 +112,18 @@ shellcheck:
 	    "bash" \
 	  $(_BASH_FILES)
 
-build-scripts:
+prepare: prepare-man prepare-scripts
+
+prepare-man:
+
+	git \
+	  submodule \
+	    update \
+	    --init \
+	      "man" || \
+	true
+
+prepare-scripts:
 
 	git \
 	  submodule \
@@ -120,14 +132,15 @@ build-scripts:
 	      "$(_PROJECT)/nodejs" || \
 	true
 
+build-scripts:
+
+	make \
+	  prepare
+
 build-man:
 
-	git \
-	  submodule \
-	    update \
-	    --init \
-	      "man" || \
-	true
+	make \
+	  prepare
 	mkdir \
 	  -p \
 	  "build/man"
@@ -318,5 +331,15 @@ install-npm:
 	  "$(_PROJECT)/nodejs"; \
 	make \
 	  install-npm
+
+uninstall-man:
+
+	
+	make \
+	  prepare
+	cd \
+	  "man"; \
+	make \
+	  uninstall-man
 
 .PHONY: $(_PHONY_TARGETS)

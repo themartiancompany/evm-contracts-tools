@@ -113,6 +113,17 @@ tools is hosted on
 Be aware the mirror could go offline any time as Github and more
 in general all HTTP resources are inherently unstable and censorable.
 
+## Documentation
+
+Manuals are available in the
+[`man`](
+  https://github.com/themartiancompany/evm-contracts-tools-man)
+subdirectory.
+Manuals are available in HTML format on th submodule's
+repository
+[Github Pages](
+  https://themartiancompany.github.io/evm-contracts-tools-man).
+
 ## License
 
 This program is released by Pellegrino Prevete under the terms

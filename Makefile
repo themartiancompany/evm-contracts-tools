@@ -89,8 +89,8 @@ _NODE_FILES=\
   evm-contract-call-static
 
 _BUILD_TARGETS:=\
-  html
-  man
+  html \
+  man \
   scripts
 _BUILD_TARGETS_ALL:=\
   all \

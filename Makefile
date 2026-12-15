@@ -38,10 +38,12 @@ _NPM ?= true
 PREFIX ?= /usr/local
 _PROJECT=evm-contracts-tools
 _PROJECT_NPM=$(_PROJECT)
-DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
+DATA_DIR=$(DESTDIR)$(PREFIX)/share
+DOC_DIR=$(DATA_DIR)/doc/$(_PROJECT)
 BIN_DIR=$(DESTDIR)$(PREFIX)/bin
-MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 LIB_DIR=$(DESTDIR)$(PREFIX)/lib/$(_PROJECT)
+MAN_DIR?=$(DATA_DIR)/man
+BUILD_DIR=build
 
 _INSTALL_FILE=\
   install \
@@ -177,6 +179,8 @@ prepare-scripts:
 
 html:
 
+	make \
+	  prepare-man
 	mkdir \
 	  -p \
 	  "build"
@@ -199,8 +203,10 @@ html:
 	  $(RST_FILES) \
 	  *".html" \
 	  *".tags" \
-	  "man/dark-mode.html" \
 	  "build"; \
+	cp \
+	  "$${PWD}/man/dark-mode.css" \
+	  "build/dark-mode.html"; \
 	for _file in *"tags.html"; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \

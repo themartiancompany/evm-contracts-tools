@@ -285,11 +285,6 @@ gh-pages:
 	make \
 	  html
 	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
-	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)" \
 	    --branch \
@@ -297,18 +292,23 @@ gh-pages:
 	    "build" || \
 	true; \
 	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
+	git \
 	  -C \
 	    "build" \
 	  remote \
 	    add \
-	      "origin" \
+	      "origin-$(_GITHUB_NS)" \
 	      "github:$(_GITHUB_NS)/$(_PROJECT)" || \
 	true; \
 	git \
 	  -C \
 	    "build" \
 	  pull \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
 	cd \
@@ -535,7 +535,7 @@ publish-gh-pages:
 	  "build"; \
 	git \
 	  push \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	    "gh-pages" \
 	    --force
 

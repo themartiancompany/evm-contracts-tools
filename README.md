@@ -61,6 +61,7 @@ The tools are a required software dependency for
 [libEVM](
   https://github.com/themartiancompany/libevm).
 
+
 ## Installation
 
 The tools in this source repo
@@ -74,7 +75,7 @@ make \
 The collection has been officially published
 on the the uncensorable
 [Ur](
-  https://github.com/themartiancompany/ur)
+  ur.humaninstrumentalityproject.org)
 user repository and application store as
 `evm-contracts-tools`.
 The source code is published on the
@@ -104,27 +105,48 @@ npm \
 The NPM Registry package does not include the Bash code
 and it's fully in Javascript.
 
-A censorable HTTP Github mirror of the recipe published there,
+A censorable HTTP Github mirror of Ur universal recipe,
 containing a full list of the software dependencies needed to run the
-tools is hosted on
+tools, is hosted on
 [evm-contracts-tools-ur](
   https://github.com/themartiancompany/evm-contracts-tools-ur).
 
-Be aware the mirror could go offline any time as Github and more
-in general all HTTP resources are inherently unstable and censorable.
+The Martian Company's Github HTTP mirror of the git source code
+repository is on
+[`themartiancompany/evm-contracts-tools`](
+  https://github.com/themartiancompany/evm-contracts-tools).
+
+Be aware the mirrors could go offline any time as Github and more
+in general all HTTP resources are inherently unstable and censorable
+so always refer to the EVMFS resources first.
+
 
 ## Documentation
 
-Manuals are available in the
+Manuals are available in HTML format on
+[`evm-contracts-tools.man.humaninstrumentalityproject.org`](
+  https://evm-contracts-tools.man.humaninstrumentalityproject.org)
+and on the
+[Github Pages](
+  https://themartiancompany.github.io/evm-contracts-tools-man)
+of
 [`man`](
   https://github.com/themartiancompany/evm-contracts-tools-man)
-subdirectory.
-Manuals are available in HTML format on th submodule's
-repository
-[Github Pages](
-  https://themartiancompany.github.io/evm-contracts-tools-man).
+submodule directory.
+
+If you are using or you are willing to use EVM Contracts
+Tools in your program you may be interested in also looking
+at the
+[LibeEVM Library](
+  https://libevm.humaninstrumentalityproject.org)
+and to its
+[documentation](
+  https://libevm.docs.humaninstrumentalityproject.org).
+
 
 ## License
 
-This program is released by Pellegrino Prevete under the terms
-of the GNU Affero General Public License version 3.
+EVM Contracts Tools is released by Pellegrino Prevete
+under the terms of the
+[GNU Affero General Public License version 3](
+  COPYING).

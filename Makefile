@@ -296,6 +296,7 @@ gh-pages:
 	    "build" \
 	    --initial-branch \
 	      "gh-pages" || \
+	true; \
 	git \
 	  -C \
 	    "build" \

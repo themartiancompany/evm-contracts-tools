@@ -24,7 +24,6 @@
 #    along with this program.
 #    If not, see <https://www.gnu.org/licenses/>.
 
-SHELL = bash
 SHELL ?= bash
 _VERSION ?= 0.0.0
 _PROJECT=dogeos
@@ -125,6 +124,11 @@ _PREPARE_TARGETS_ALL:=\
 _PUBLISH_TARGETS:=\
   gh-pages \
   publish-gh-pages
+_UNINSTALL_TARGETS:=\
+  uninstall-man
+_UNINSTALL_TARGET_ALL:=\
+  $(_UNINSTALL_TARGETS) \
+  uninstall
 _PHONY_TARGETS:=\
   $(_BUILD_TARGETS_ALL) \
   $(_CHECK_TARGETS_ALL) \
@@ -132,7 +136,8 @@ _PHONY_TARGETS:=\
   $(_INSTALL_TARGETS_ALL) \
   $(_PREPARE_TARGET_ALL) \
   $(_PUBLISH_TARGET_ALL) \
-  
+  $(_UNINSTALL_TARGETS_ALL)
+
 all: scripts man
 
 clean:
@@ -274,6 +279,50 @@ build-html-rst-pandoc:
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
+
+gh-pages:
+
+	make \
+	  html
+	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
+	git \
+	  clone \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)" \
+	    --branch \
+	      "gh-pages" \
+	    "build" || \
+	true; \
+	git \
+	  -C \
+	    "build" \
+	  remote \
+	    add \
+	      "origin" \
+	      "github:$(_GITHUB_NS)/$(_PROJECT)" || \
+	true; \
+	git \
+	  -C \
+	    "build" \
+	  pull \
+	    "origin" \
+	      "gh-pages" || \
+	true; \
+	cd \
+	  build; \
+	git \
+	  add \
+	    "COPYING" \
+	    *".html"; \
+	git \
+ 	  commit \
+	    -a \
+	    -S \
+	    -m \
+	    "Build HTML pages."
 
 
 scripts:
@@ -476,9 +525,22 @@ install-npm:
 	make \
 	  install-npm
 
+publish: publish-gh-pages
+
+publish-gh-pages:
+
+	make \
+	  "gh-pages"; \
+	cd \
+	  "build"; \
+	git \
+	  push \
+	    "origin" \
+	    "gh-pages" \
+	    --force
+
 uninstall-man:
 
-	
 	make \
 	  prepare
 	cd \
